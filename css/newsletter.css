@@ -1,0 +1,213 @@
+/* =====================================
+   SHOPCX NEWSLETTER POPUP
+===================================== */
+
+.newsletter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.newsletter-modal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* POPUP BOX */
+
+.newsletter-popup {
+  width: 100%;
+  max-width: 420px;
+
+  position: relative;
+  padding: 42px 35px 35px;
+
+  text-align: center;
+
+  background: linear-gradient(145deg, #181818, #080808);
+
+  border: 1px solid rgba(208, 0, 32, 0.45);
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 35px rgba(208, 0, 32, 0.15),
+    0 20px 60px rgba(0, 0, 0, 0.7);
+
+  transform: translateY(35px) scale(0.94);
+  transition: transform 0.35s ease;
+}
+
+.newsletter-modal.active .newsletter-popup {
+  transform: translateY(0) scale(1);
+}
+
+/* CLOSE BUTTON */
+
+.newsletter-close {
+  position: absolute;
+  top: 13px;
+  right: 18px;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  color: #aaa;
+  font-size: 29px;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.newsletter-close:hover {
+  color: #ff3038;
+  transform: rotate(90deg);
+}
+
+/* ICON */
+
+.newsletter-icon {
+  width: 75px;
+  height: 75px;
+
+  margin: 0 auto 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(208, 0, 32, 0.12);
+  border: 1px solid rgba(208, 0, 32, 0.4);
+
+  box-shadow: 0 0 25px rgba(208, 0, 32, 0.15);
+}
+
+.newsletter-icon i {
+  color: #ed1c24;
+  font-size: 30px;
+}
+
+/* TEXT */
+
+.newsletter-tag {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #ed1c24;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.newsletter-popup h2 {
+  color: #fff;
+  font-size: 27px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.newsletter-popup h2 span {
+  color: #ed1c24;
+}
+
+.newsletter-popup p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+.newsletter-ok {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #d00020;
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.newsletter-ok:hover {
+  background: #f00030;
+  box-shadow: 0 0 20px rgba(208, 0, 32, 0.3);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .newsletter-popup {
+    max-width: 350px;
+    padding: 38px 22px 25px;
+    border-radius: 14px;
+  }
+
+  .newsletter-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .newsletter-icon i {
+    font-size: 26px;
+  }
+
+  .newsletter-popup h2 {
+    font-size: 23px;
+  }
+
+  .newsletter-popup p {
+    font-size: 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-modal,
+  .newsletter-popup,
+  .newsletter-close,
+  .newsletter-ok {
+    transition: none;
+  }
+}

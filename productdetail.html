@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <title>ShopCx | Product Details</title>
+    <link rel="stylesheet" href="css/productdetail.css">
+    <link rel="stylesheet" href="css/Responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="detail-topbar"><a href="index.html" class="detail-brand"><i class="fa-brands fa-opencart"></i>
+            Shop<span>Cx</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+        </nav>
+        <button type="button" onclick="location.href='products.html'">
+            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+        </button>
+    </header>
+    <main class="product-page" id="productDetailRoot">
+        <p class="loading">Loading product...</p>
+    </main>
+    <footer class="detail-footer">© 2026 ShopCx. All Rights Reserved.</footer>
+
+    <!-- SHOPCX ALERT POPUP -->
+    <div class="custom-alert" id="customAlert">
+
+        <div class="alert-box">
+
+            <button class="alert-close" onclick="closeAlert()">×</button>
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="alertTitle">Success!</h2>
+
+            <p id="alertMessage">Your product has been added.</p>
+
+            <button class="alert-ok" onclick="closeAlert()">
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/Cart.js"></script>
+    <script src="js/productdetail.js"></script>
+</body>
+
+</html>

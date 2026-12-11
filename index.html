@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEX SHOP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/newsletter.css">
+    <link rel="stylesheet" href="css/Responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Main Page -->
+    <div class="Frontpage">
+
+        <div class="Navbar">
+            <div class="Logo"><i class="fa-brands fa-opencart"></i>
+                <p>ShopCx</p>
+            </div>
+            <div class="nav-2">
+                <a>Home</a>
+                <a href="#trendingProducts" class="products-btn">Products</a>
+                <div class="contact-wrapper">
+
+                    <a class="contact-btn">Contact</a>
+
+                    <div class="contact-note" id="contactNote">
+
+                        <div class="note-header">
+                            <h3>Shop<span>Cx</span></h3>
+                            <button onclick="toggleContact()">×</button>
+                        </div>
+
+                        <p class="note-description">
+                            We'd love to hear from you!
+                        </p>
+
+                        <div class="note-info">
+                            <span>✉</span>
+                            <div>
+                                <small>Email Us</small>
+                                <p>naumancodex@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="note-info">
+                            <span>☎</span>
+                            <div>
+                                <small>Call Us</small>
+                                <p>+91 95887 98787</p>
+                            </div>
+                        </div>
+
+                        <div class="note-info">
+                            <span>⌖</span>
+                            <div>
+                                <small>Location</small>
+                                <p>Delhi, India</p>
+                            </div>
+                        </div>
+
+                        <div class="note-footer">
+                            Follow us for latest updates.
+                        </div>
+
+                    </div>
+                </div>
+                <a href="#" class="about-btn">About</a>
+            </div>
+
+            <div class="log-cart">
+
+                <div class="profile-wrapper">
+                    <i class="fa-regular fa-circle-user" id="accountIcon" onclick="handleAccountClick()">
+                    </i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <div class="profile-info">
+                            <div class="profile-avatar" id="profileAvatar">U</div>
+
+                            <div>
+                                <h3 id="profileName">User Name</h3>
+                                <p id="profileEmail">user@email.com</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-details">
+                            <p>Phone: <span id="profilePhone">Not added</span></p>
+                        </div>
+
+                        <hr>
+                        <button id="logoutBtn" type="button">Logout</button>
+                    </div>
+                </div>
+
+                <i class="fas fa-shopping-cart cart-btn" onclick="openCart()"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+        <div class="main">
+
+            <section class="hero-slider">
+
+                <button class="arrow prev" aria-label="Previous slide">
+                    <i class="fa-solid fa-angle-left"></i>
+                </button>
+
+                <div class="slider">
+
+
+                    <div class="slide slide-1">
+
+                        <!-- Background image -->
+                        <img src="assets/images/headphones.webp" class="banner-img" alt="Premium headphones">
+
+                        <!-- Dark overlay -->
+                        <div class="overlay"></div>
+
+                        <!-- Text above image -->
+                        <div class="content">
+                            <span>NEW COLLECTION</span>
+                            <h1>Premium Sound.<br>Zero Limits.</h1>
+                            <p>Experience music like never before.</p>
+                            <button onclick="location.href ='/productdetail.html?id=8'">Shop Now →</button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="slide slide-2">
+
+                        <!-- Background image -->
+                        <img src="assets/images/iphone.webp" class="banner-img" alt="Premium headphones">
+
+                        <!-- Dark overlay -->
+                        <div class="overlay"></div>
+
+                        <!-- Text above image -->
+                        <div class="content">
+                            <span>TECH COLLECTION</span>
+                            <h1>Upgrade Your<br>Smartphone.</h1>
+                            <p>Discover your next favorite device.</p>
+                            <button onclick="location.href ='/productdetail.html?id=16'">Explore Now →</button>
+                        </div>
+                    </div>
+
+
+                    <div class="slide slide-3">
+
+                        <!-- Background image -->
+                        <img src="assets/images/cetaphil.webp" class="banner-img" alt="Premium headphones">
+
+                        <!-- Dark overlay -->
+                        <div class="overlay"></div>
+
+                        <!-- Text above image -->
+                        <div class="content">
+                            <span>SKINCARE COLLECTION</span>
+                            <h1>Care For Your<br>Skin.</h1>
+                            <p>Discover your skincare essentials.</p>
+                            <button onclick="location.href ='/productdetail.html?id=11'">Shop Now →</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="arrow next" aria-label="Next slide">
+                    <i class="fa-solid fa-angle-right"></i>
+                </button>
+
+                <div class="dots"></div>
+
+            </section>
+
+            <div class="delivery">
+                <div class="del del-1">
+                    <div class="del-logo"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="del-cont">
+                        <h2>Fast & Free Delivery</h2>
+                        <p>On orders over $50</p>
+                    </div>
+                </div>
+                <div class="del del-2">
+                    <div class="del-logo"><i class="fa-solid fa-lock"></i></div>
+                    <div class="del-cont">
+                        <h2>secure payment</h2>
+                        <p>100% secure transactions</p>
+                    </div>
+                </div>
+                <div class="del del-3">
+                    <div class="del-logo"><i class="fa-solid fa-headset"></i></div>
+                    <div class="del-cont">
+                        <h2>24/7 Support</h2>
+                        <p>Get help whenever you need it</p>
+                    </div>
+                </div>
+                <div class="del del-4">
+                    <div class="del-logo"><i class="fa-solid fa-rotate-left"></i></div>
+                    <div class="del-cont">
+                        <h2>Easy Returns</h2>
+                        <p>within 30 days</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-panel trending-products" id="trendingProducts">
+                <h3>Trending Products</h3>
+                <a href="products.html" class="view-all">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <div class="product product-1">
+                    <img src="assets/images/watches.jpg" alt="">
+                    <div class="percent">-20%</div>
+                    <h4>Smart Watch Pro</h4>
+                    <p>$100.00</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(1)" data-id="1" data-name="Smart Watch Pro"
+                        data-price="100">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+
+                <div class="product product-2">
+                    <img src="assets/images/bag.jpeg" alt="">
+                    <div class="percent">-40%</div>
+                    <h4>Backpack</h4>
+                    <p>$15.00</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(2)" data-id="2" data-name="Backpack"
+                        data-price="15">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+
+                <div class="product product-3">
+                    <img src="assets/images/airpods.jpeg" alt="">
+                    <div class="percent">-70%</div>
+                    <h4>Airpods Pro</h4>
+                    <p>$80.00</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(3)" data-id="3" data-name="Airpods Pro"
+                        data-price="80">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+
+                <div class="product product-4">
+                    <img src="assets/images/sneaker.jpg" alt="">
+                    <h4>Air Force Jordan</h4>
+                    <p>$50.0</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(4)" data-id="4" data-name="Air Force Jordan"
+                        data-price="50">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+
+                <div class="product product-5">
+                    <img src="assets/images/headphones.jpeg" alt="">
+                    <div class="percent">-5%</div>
+                    <h4>Wireless Headphones</h4>
+                    <p>$150.00</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(5)" data-id="5" data-name="Wireless Headphones"
+                        data-price="150">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+
+                <div class="product product-6">
+                    <img src="assets/images/hats.jpeg" alt="">
+                    <h4>Hats</h4>
+                    <p>$10.00</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(6)" data-id="6" data-name="Hats"
+                        data-price="10">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+
+                <div class="product product-7">
+                    <img src="assets/images/iphone17.jpeg" alt="">
+                    <div class="percent">-10%</div>
+                    <h4>iPhone 17</h4>
+                    <p>$1500.00</p>
+                    <button class="add-to-cart" onclick="addHomeProduct(7)" data-id="7" data-name="iPhone 17"
+                        data-price="1500">
+                        <i class="fas fa-shopping-cart"></i>Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <Footer>
+            <div class="logo-add">
+                <i class="fa-brands fa-opencart"></i>
+                <h4>ShopCx
+                    <p>Shop Better.Live Smarter</p>
+                </h4>
+            </div>
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <div class="follow-icons">
+                    <a href="https://www.instagram.com/code_with_nx/reels/?__pwa=1" target="_main">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@codewnx" target="_main">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="https://www.facebook.com/#" target="_main">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://x.com/?lang=en-in" target="_main">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="subscribe">
+
+                <div class="sub-cont">
+                    <h3>Subscribe to our newsletter</h3>
+                    <p>Get the latest updates on new products and upcoming sales</p>
+                </div>
+
+                <form class="sub-form" id="newsletterForm">
+
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email" aria-label="Email address"
+                        autocomplete="email" required>
+
+                    <button type="submit" id="newsletterSubmit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        </Footer>
+
+    </div>
+
+    <!-- NEWSLETTER POPUP -->
+
+    <div class="newsletter-modal" id="newsletterModal" aria-hidden="true">
+
+        <div class="newsletter-popup" role="dialog" aria-modal="true" aria-labelledby="newsletterTitle">
+
+            <button type="button" class="newsletter-close" id="newsletterClose" aria-label="Close popup">
+                &times;
+            </button>
+
+            <div class="newsletter-icon" id="newsletterIcon">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+            </div>
+
+            <span class="newsletter-tag">SHOPCX NEWSLETTER</span>
+
+            <h2 id="newsletterTitle">
+                You're <span>Subscribed!</span>
+            </h2>
+
+            <p id="newsletterMessage">
+                Thank you for joining ShopCx. Stay tuned for exciting updates!
+            </p>
+
+            <button type="button" class="newsletter-ok" id="newsletterOk">
+                Continue Shopping
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+
+        <div class="login-box">
+
+            <button class="close-btn" onclick="closeLogin()">
+                &times;
+            </button>
+
+            <div class="login-header">
+                <h1>Shop<span>Cx</span></h1>
+                <p>Welcome back! Login to continue.</p>
+            </div>
+
+            <form class="login-form">
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                    <small id="logEmailErr">Please enter a valid Email.</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                    <small id="logPassErr">Password must be 6 characters</small>
+                </div>
+
+                <div class="login-options">
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    LOGIN NOW
+                </button>
+
+            </form>
+
+            <div class="signup-link">
+                Don't have an account?
+                <a href="#" onclick="openSignup(event)">Create Account</a>
+            </div>
+
+            <div class="login-footer">
+                SHOPCX — YOUR SHOPPING DESTINATION
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Signup Overlay -->
+    <div class="signup-overlay" id="signupOverlay">
+
+        <div class="signup-box">
+
+            <button class="signup-close" onclick="closeSignup()">
+                &times;
+            </button>
+
+            <div class="signup-header">
+                <h1>Shop<span>Cx</span></h1>
+                <p>Create your account and start shopping.</p>
+            </div>
+
+            <form class="signup-form">
+
+                <div class="signup-input">
+                    <label>Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name">
+                    <small id="nameErr">Please enter a vaild full name</small>
+                </div>
+
+                <div class="signup-input">
+                    <label>Email Address</label>
+                    <input type="email" id="signEmail" placeholder="Enter your email">
+                    <small id="emailErr">Please enter a valid Email</small>
+                </div>
+
+                <div class="signup-input">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                    <small id="phoneErr">Please enter a valid 10-digit Indian phone number</small>
+                </div>
+
+                <div class="signup-input">
+                    <label>Password</label>
+                    <input type="password" id="signPassword" placeholder="Create password">
+                    <small id="passErr">Password must contain uppercase, lowercase, number and special character
+                        (minimum 8 characters)</small>
+                </div>
+
+                <div class="signup-input">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password">
+                    <small id="confirmPassErr">Passwords do not match</small>
+                </div>
+
+                <div class="signup-terms">
+                    <input type="checkbox">
+                    <span>I agree to the Terms & Conditions</span>
+                </div>
+
+                <button type="submit" class="signup-submit">
+                    CREATE ACCOUNT
+                </button>
+
+            </form>
+
+            <div class="signup-login">
+                Already have an account?
+                <a href="#" onclick="switchToLogin(event)">Login</a>
+            </div>
+
+            <div class="signup-footer">
+                SHOPCX — YOUR SHOPPING DESTINATION
+            </div>
+
+        </div>
+    </div>
+    <!-- ABOUT US OVERLAY -->
+    <div class="about-overlay" id="aboutOverlay">
+
+        <div class="about-box">
+
+            <div class="about-header">
+                <div>
+                    <span class="about-tag">GET TO KNOW US</span>
+                    <h2>About <span>ShopCx</span></h2>
+                </div>
+
+                <button class="about-close" onclick="closeAbout()">×</button>
+            </div>
+
+            <div class="about-content">
+
+                <h3>Shopping made <span>simple.</span></h3>
+
+                <p>
+                    Welcome to ShopCx — your destination for discovering
+                    quality products at great prices. We bring together
+                    technology, lifestyle, fashion and everyday essentials
+                    in one convenient place.
+                </p>
+
+                <div class="about-divider"></div>
+
+                <div class="about-details">
+                    <div>
+                        <h4>Our Mission</h4>
+                        <p>
+                            To make online shopping easy, accessible and
+                            enjoyable for everyone.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4>Our Vision</h4>
+                        <p>
+                            To build a shopping experience people can trust
+                            and return to.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about-footer">
+                    <span>SHOPCX</span>
+                    <p>Discover more. Shop smarter.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-box">
+
+            <div class="cart-header">
+                <div>
+                    <span class="cart-tag">YOUR SHOPPING BAG</span>
+                    <h2>My <span>Cart</span></h2>
+                </div>
+
+                <button class="cart-close" onclick="closeCart()">×</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Products will appear here -->
+            </div>
+
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>Your cart is empty</h3>
+                <p>Add some products to get started!</p>
+            </div>
+
+            <div class="cart-bottom" id="cartBottom">
+
+                <div class="cart-total">
+                    <span>Total Amount</span>
+                    <h3 id="cartTotal">$0</h3>
+                </div>
+
+                <button class="checkout-btn" onclick="checkout()">
+                    Proceed to Checkout
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- SHOPCX ALERT POPUP -->
+    <div class="custom-alert" id="customAlert">
+
+        <div class="alert-box">
+
+            <button class="alert-close" onclick="closeAlert()">×</button>
+
+            <div class="alert-icon" id="alertIcon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h2 id="alertTitle">Success!</h2>
+
+            <p id="alertMessage">Your product has been added.</p>
+
+            <button class="alert-ok" onclick="closeAlert()">
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="js/aboutus.js"></script>
+    <script src="js/CustomAlert.js"></script>
+    <script src="js/form.js"></script>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/Cart.js"></script>
+    <script src="js/App.js"></script>
+    <!-- Newsletter js -->
+    <script src="js/newsletter.js"></script>
+</body>
+
+</html>

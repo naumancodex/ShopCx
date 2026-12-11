@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>ShopCx | All Products</title>
+  <link rel="stylesheet" href="css/styleproduct.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/Responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="Navbar">
+    <a class="Logo" href="index.html">
+      <i class="fa-brands fa-opencart"></i>
+      <p>ShopCx</p>
+    </a>
+    <nav class="nav-2">
+      <a href="index.html">Home</a>
+      <a href="#all-products" class="products-btn">Products</a>
+      <div class="contact-wrapper">
+
+        <a class="contact-btn">Contact</a>
+
+        <div class="contact-note" id="contactNote">
+          <div class="note-header">
+            <h3>Shop<span>Cx</span></h3>
+            <button type="button" onclick="toggleContact()">×</button>
+          </div>
+          <p class="note-description">We'd love to hear from you!</p>
+          <div class="note-info"><span>✉</span>
+            <div><small>Email Us</small>
+              <p>naumancodex@gmail.com</p>
+            </div>
+          </div>
+          <div class="note-info"><span>☎</span>
+            <div><small>Call Us</small>
+              <p>+91 95887 98787</p>
+            </div>
+          </div>
+          <div class="note-info"><span>⌖</span>
+            <div><small>Location</small>
+              <p>Delhi, India</p>
+            </div>
+          </div>
+          <div class="note-footer">Follow us for latest updates.</div>
+        </div>
+      </div>
+      <a href="#" class="about-btn">About</a>
+    </nav>
+
+    <div class="log-cart">
+
+      <div class="profile-wrapper">
+        <i class="fa-regular fa-circle-user" id="accountIcon" onclick="handleAccountClick()">
+        </i>
+
+        <div class="profile-dropdown" id="profileDropdown">
+
+          <div class="profile-info">
+            <div class="profile-avatar" id="profileAvatar">U</div>
+
+            <div>
+              <h3 id="profileName">User Name</h3>
+              <p id="profileEmail">user@email.com</p>
+            </div>
+          </div>
+
+          <div class="profile-details">
+            <p>Phone: <span id="profilePhone">Not added</span></p>
+          </div>
+
+          <hr>
+          <button id="logoutBtn" type="button">Logout</button>
+        </div>
+      </div>
+
+      <i class="fas fa-shopping-cart cart-btn" onclick="openCart()"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </header>
+  <section class="products-hero">
+    <div class="hero-content">
+      <span class="hero-label">THE SHOPCX COLLECTION</span>
+      <h1>Find Your <span>Perfect</span> Product.</h1>
+      <p>Discover premium products, exclusive deals and the latest trends.</p><a href="#all-products"
+        class="explore-btn">Explore Collection <i class="fa-solid fa-arrow-down"></i></a>
+    </div>
+    <div class="hero-decoration"><i class="fa-solid fa-bag-shopping"></i><span>SHOPCX</span></div>
+  </section>
+  <main class="listing-container" id="all-products">
+    <div class="listing-heading">
+      <div><span class="section-label">OUR COLLECTION</span>
+        <h2>All <span>Products.</span></h2>
+        <p>Explore our handpicked collection.</p>
+      </div>
+      <div class="product-count"><span id="productCount">0</span> Products</div>
+    </div>
+    <div class="listing-toolbar"><label class="product-search"><i class="fa-solid fa-magnifying-glass"></i><input
+          type="search" id="productSearch" placeholder="Search your favourite products..."
+          aria-label="Search collection"></label><select id="productSort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select></div>
+    <div class="category-filters"><button class="category-btn active" data-category="all">All Products</button><button
+        class="category-btn" data-category="electronics"><i class="fa-solid fa-headphones"></i>
+        Electronics</button><button class="category-btn" data-category="fashion"><i class="fa-solid fa-shirt"></i>
+        Fashion</button><button class="category-btn" data-category="skincare"><i class="fa-solid fa-spa"></i>
+        Skincare</button><button class="category-btn" data-category="accessories"><i class="fa-solid fa-glasses"></i>
+        Accessories</button></div>
+    <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+  </main>
+  <footer class="products-footer">
+    <h2>Shop<span>Cx.</span></h2>
+    <p>Discover More. Shop Better.</p>
+    <p>© 2026 ShopCx. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Login Overlay -->
+  <div class="login-overlay" id="loginOverlay">
+
+    <div class="login-box">
+
+      <button class="close-btn" onclick="closeLogin()">
+        &times;
+      </button>
+
+      <div class="login-header">
+        <h1>Shop<span>Cx</span></h1>
+        <p>Welcome back! Login to continue.</p>
+      </div>
+
+      <form class="login-form">
+
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email">
+          <small id="logEmailErr">Please enter a valid Email.</small>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password">
+          <small id="logPassErr">Password must be 6 characters</small>
+        </div>
+
+        <div class="login-options">
+          <label>
+            <input type="checkbox">
+            Remember me
+          </label>
+
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          LOGIN NOW
+        </button>
+
+      </form>
+
+      <div class="signup-link">
+        Don't have an account?
+        <a href="#" onclick="openSignup(event)">Create Account</a>
+      </div>
+
+      <div class="login-footer">
+        SHOPCX — YOUR SHOPPING DESTINATION
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Signup Overlay -->
+  <div class="signup-overlay" id="signupOverlay">
+
+    <div class="signup-box">
+
+      <button class="signup-close" onclick="closeSignup()">
+        &times;
+      </button>
+
+      <div class="signup-header">
+        <h1>Shop<span>Cx</span></h1>
+        <p>Create your account and start shopping.</p>
+      </div>
+
+      <form class="signup-form">
+
+        <div class="signup-input">
+          <label>Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter your full name">
+          <small id="nameErr">Please enter a vaild full name</small>
+        </div>
+
+        <div class="signup-input">
+          <label>Email Address</label>
+          <input type="email" id="signEmail" placeholder="Enter your email">
+          <small id="emailErr">Please enter a valid Email</small>
+        </div>
+
+        <div class="signup-input">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number">
+          <small id="phoneErr">Please enter a valid 10-digit Indian phone number</small>
+        </div>
+
+        <div class="signup-input">
+          <label>Password</label>
+          <input type="password" id="signPassword" placeholder="Create password">
+          <small id="passErr">Password must contain uppercase, lowercase, number and special character
+            (minimum 8 characters)</small>
+        </div>
+
+        <div class="signup-input">
+          <label>Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm password">
+          <small id="confirmPassErr">Passwords do not match</small>
+        </div>
+
+        <div class="signup-terms">
+          <input type="checkbox">
+          <span>I agree to the Terms & Conditions</span>
+        </div>
+
+        <button type="submit" class="signup-submit">
+          CREATE ACCOUNT
+        </button>
+
+      </form>
+
+      <div class="signup-login">
+        Already have an account?
+        <a href="#" onclick="switchToLogin(event)">Login</a>
+      </div>
+
+      <div class="signup-footer">
+        SHOPCX — YOUR SHOPPING DESTINATION
+      </div>
+
+    </div>
+  </div>
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay">
+
+    <div class="cart-box">
+
+      <div class="cart-header">
+        <div>
+          <span class="cart-tag">YOUR SHOPPING BAG</span>
+          <h2>My <span>Cart</span></h2>
+        </div>
+
+        <button class="cart-close" onclick="closeCart()">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <!-- Products will appear here -->
+      </div>
+
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h3>Your cart is empty</h3>
+        <p>Add some products to get started!</p>
+      </div>
+
+      <div class="cart-bottom" id="cartBottom">
+
+        <div class="cart-total">
+          <span>Total Amount</span>
+          <h3 id="cartTotal">$0</h3>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+          Proceed to Checkout
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+  <!-- ABOUT US OVERLAY -->
+  <div class="about-overlay" id="aboutOverlay">
+    <div class="about-box">
+
+      <div class="about-header">
+        <div>
+          <span class="about-tag">GET TO KNOW US</span>
+          <h2>About <span>ShopCx</span></h2>
+        </div>
+
+        <button class="about-close" onclick="closeAbout()">×</button>
+      </div>
+
+      <div class="about-content">
+
+        <h3>Shopping made <span>simple.</span></h3>
+
+        <p>
+          Welcome to ShopCx — your destination for discovering
+          quality products at great prices. We bring together
+          technology, lifestyle, fashion and everyday essentials
+          in one convenient place.
+        </p>
+
+        <div class="about-divider"></div>
+
+        <div class="about-details">
+          <div>
+            <h4>Our Mission</h4>
+            <p>
+              To make online shopping easy, accessible and
+              enjoyable for everyone.
+            </p>
+          </div>
+
+          <div>
+            <h4>Our Vision</h4>
+            <p>
+              To build a shopping experience people can trust
+              and return to.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-footer">
+          <span>SHOPCX</span>
+          <p>Discover more. Shop smarter.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  <!-- SHOPCX ALERT POPUP -->
+  <div class="custom-alert" id="customAlert">
+
+    <div class="alert-box">
+
+      <button class="alert-close" onclick="closeAlert()">×</button>
+
+      <div class="alert-icon" id="alertIcon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <h2 id="alertTitle">Success!</h2>
+
+      <p id="alertMessage">Your product has been added.</p>
+
+      <button class="alert-ok" onclick="closeAlert()">
+        Continue Shopping
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="js/aboutus.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/CustomAlert.js"></script>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/Cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+
+</html>
